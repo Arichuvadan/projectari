@@ -3,31 +3,296 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>General English Speaking</title>
+    <title>Interactive English Speaking Practice</title>
+    <style>
+        :root {
+            --bg-1: #0f172a;
+            --bg-2: #1d4ed8;
+            --bg-3: #f97316;
+            --card: rgba(255, 255, 255, 0.14);
+            --card-border: rgba(255, 255, 255, 0.22);
+            --text-main: #ffffff;
+            --text-soft: #e0f2fe;
+            --accent-1: #22c55e;
+            --accent-2: #facc15;
+            --accent-3: #fb7185;
+            --accent-4: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(circle at top left, rgba(56, 189, 248, 0.45), transparent 28%),
+                radial-gradient(circle at top right, rgba(250, 204, 21, 0.35), transparent 25%),
+                linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+            padding: 24px;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 14px auto 0;
+            font-size: 1.1rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+        }
+
+        .actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 14px 22px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-btn {
+            background: linear-gradient(90deg, var(--accent-2), #f97316);
+            color: #1f2937;
+        }
+
+        .secondary-btn {
+            background: linear-gradient(90deg, var(--accent-4), #8b5cf6);
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 22px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.18);
+        }
+
+        .card h2,
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .line-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .line {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border-left: 6px solid var(--accent-4);
+        }
+
+        .line:nth-child(2n) {
+            border-left-color: var(--accent-2);
+        }
+
+        .line:nth-child(3n) {
+            border-left-color: var(--accent-1);
+        }
+
+        .practice-box {
+            margin-top: 16px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.35);
+        }
+
+        .prompt {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .tip {
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.16));
+        }
+
+        .tip:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 24px;
+            color: #f8fafc;
+            opacity: 0.9;
+        }
+
+        .highlight {
+            color: #fde68a;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .hero,
+            .card {
+                border-radius: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>General English Speaking Practice</h1>
+    <div class="page">
+        <section class="hero">
+            <h1>Speak English With Confidence</h1>
+            <p>
+                Practice simple daily English, read colorful speaking cards, and click the buttons below
+                to see random speaking lines and conversation ideas.
+            </p>
+            <div class="actions">
+                <button class="primary-btn" onclick="showSentence()">Show Practice Sentence</button>
+                <button class="secondary-btn" onclick="showQuestion()">Show Speaking Question</button>
+            </div>
+        </section>
 
-    <p>Welcome! This page will help you practice basic English speaking.</p>
+        <section class="grid">
+            <div class="card">
+                <h2>Daily English Sentences</h2>
+                <div class="line-list">
+                    <div class="line">Hello, how are you today?</div>
+                    <div class="line">My name is Rahul. Nice to meet you.</div>
+                    <div class="line">I am learning English every day.</div>
+                    <div class="line">Can you please speak slowly?</div>
+                    <div class="line">I would like to improve my speaking skills.</div>
+                    <div class="line">Thank you for your help and support.</div>
+                </div>
+            </div>
 
-    <h2>Daily Use Sentences</h2>
-    <p>Hello, how are you?</p>
-    <p>I am fine, thank you.</p>
-    <p>What is your name?</p>
-    <p>My name is John.</p>
-    <p>Where are you from?</p>
-    <p>I am from India.</p>
+            <div class="card">
+                <h2>Interactive Practice</h2>
+                <div class="practice-box">
+                    <div class="prompt" id="sentenceBox">Click the button to see a speaking sentence.</div>
+                    <p>Read it loudly 3 times and focus on clear pronunciation.</p>
+                </div>
+                <div class="practice-box">
+                    <div class="prompt" id="questionBox">Click the question button to answer in your own words.</div>
+                    <p>Try to speak for at least <span class="highlight">20 seconds</span>.</p>
+                </div>
+            </div>
 
-    <h2>Simple Conversation</h2>
-    <p><strong>Person A:</strong> Good morning.</p>
-    <p><strong>Person B:</strong> Good morning. How are you?</p>
-    <p><strong>Person A:</strong> I am doing well. And you?</p>
-    <p><strong>Person B:</strong> I am good too. Thank you.</p>
+            <div class="card">
+                <h2>Simple Conversation</h2>
+                <div class="line-list">
+                    <div class="line"><strong>A:</strong> Good morning. How are you?</div>
+                    <div class="line"><strong>B:</strong> I am fine. How about you?</div>
+                    <div class="line"><strong>A:</strong> I am doing well. What are you doing today?</div>
+                    <div class="line"><strong>B:</strong> I am studying English and practicing speaking.</div>
+                    <div class="line"><strong>A:</strong> That is great. Keep going.</div>
+                    <div class="line"><strong>B:</strong> Thank you. I will do my best.</div>
+                </div>
+            </div>
+        </section>
 
-    <h2>Speaking Tips</h2>
-    <p>Speak slowly and clearly.</p>
-    <p>Practice every day.</p>
-    <p>Use simple words first.</p>
-    <p>Listen carefully and repeat.</p>
+        <section class="grid">
+            <div class="card">
+                <h3>Speaking Tips</h3>
+                <div class="tip">Use short and clear sentences when you start speaking.</div>
+                <div class="tip">Listen to English videos and repeat the lines aloud.</div>
+                <div class="tip">Do not fear mistakes. Mistakes help you learn faster.</div>
+                <div class="tip">Practice every day for 10 to 15 minutes.</div>
+            </div>
+
+            <div class="card">
+                <h3>Mini Self Introduction</h3>
+                <div class="line-list">
+                    <div class="line">Hello everyone, my name is Priya.</div>
+                    <div class="line">I am from Chennai, India.</div>
+                    <div class="line">I enjoy reading, music, and learning new skills.</div>
+                    <div class="line">I am improving my English to speak with confidence.</div>
+                </div>
+            </div>
+        </section>
+
+        <p class="footer-note">Practice with energy, smile while speaking, and make English a part of your day.</p>
+    </div>
+
+    <script>
+        const sentences = [
+            "I speak English with confidence every day.",
+            "Today I will learn and use five new English words.",
+            "I enjoy talking with people in simple English.",
+            "I can improve by practicing a little every day.",
+            "My goal is to speak clearly and naturally."
+        ];
+
+        const questions = [
+            "What do you usually do in the morning?",
+            "Why do you want to improve your English speaking?",
+            "Who is the person you talk to most often?",
+            "What is your favorite hobby and why?",
+            "Describe your hometown in simple English."
+        ];
+
+        function randomItem(items) {
+            return items[Math.floor(Math.random() * items.length)];
+        }
+
+        function showSentence() {
+            document.getElementById("sentenceBox").textContent = randomItem(sentences);
+        }
+
+        function showQuestion() {
+            document.getElementById("questionBox").textContent = randomItem(questions);
+        }
+    </script>
 </body>
 </html>
