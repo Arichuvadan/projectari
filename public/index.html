@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Fingerprint System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <div class="hero-grid">
+                <div>
+                    <span class="badge">Render Full Stack Demo</span>
+                    <h1>Election fingerprint voting system ready for full Render hosting.</h1>
+                    <p>
+                        This version stores voters, candidates, vote records, results, and audit activity through one Java service.
+                        The interface supports assisted voting information for paralyzed voters and shows live result percentages in a single Render deployment.
+                    </p>
+                    <div class="actions">
+                        <button class="primary" type="button" onclick="scrollToSection('votePanel')">Open Voting Panel</button>
+                        <button class="secondary" type="button" onclick="scrollToSection('adminPanel')">Open Admin Panel</button>
+                        <button class="ghost" type="button" id="resetDemoButton">Reset Demo Data</button>
+                    </div>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">Election Status<strong id="electionStatus">Loading</strong><span class="muted">One verified person can cast one vote.</span></div>
+                    <div class="metric">Registered Voters<strong id="metricVoters">0</strong><span class="muted">Stored by the Java service.</span></div>
+                    <div class="metric">Candidates<strong id="metricCandidates">0</strong><span class="muted">Participating election members.</span></div>
+                    <div class="metric">Votes Cast<strong id="metricVotes">0</strong><span class="muted">Live count with percentages.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid-3" id="adminPanel">
+            <article class="panel">
+                <div class="section-head"><h2>Add Voter</h2><span class="status">Registry</span></div>
+                <form class="form-grid" id="voterForm">
+                    <label>Full Name<input id="newVoterName" name="name" type="text" placeholder="Enter voter full name" required></label>
+                    <label>Voter ID<input id="newVoterId" name="voterId" type="text" placeholder="Example: VTR-4001" required></label>
+                    <label>Identity Number<input id="newVoterIdentity" name="identityNumber" type="text" placeholder="Example: National ID / Aadhaar" required></label>
+                    <label>Booth Number<input id="newVoterBooth" name="booth" type="text" placeholder="Example: 05" required></label>
+                    <label>Fingerprint Code<input id="newVoterFinger" name="fingerprint" type="text" placeholder="Example: FP-9911" required></label>
+                    <label>Support Type
+                        <select id="newVoterSupport" name="support">
+                            <option value="None">None</option>
+                            <option value="Wheelchair">Wheelchair</option>
+                            <option value="Paralyzed Assisted Mode">Paralyzed Assisted Mode</option>
+                            <option value="Remote Medical Support">Remote Medical Support</option>
+                        </select>
+                    </label>
+                    <label>Additional Voter Info<textarea id="newVoterNotes" name="notes" placeholder="Medical support, helper approval, or booth remarks"></textarea></label>
+                    <button class="primary" type="submit">Save Voter</button>
+                </form>
+                <div id="voterAdminMessage" class="info">Add voter records here for the election.</div>
+            </article>
+
+            <article class="panel">
+                <div class="section-head"><h2>Add Candidate</h2><span class="status pending">Election Member</span></div>
+                <form class="form-grid" id="candidateForm">
+                    <label>Candidate Name<input id="newCandidateName" name="name" type="text" placeholder="Enter candidate name" required></label>
+                    <label>Candidate ID<input id="newCandidateId" name="candidateId" type="text" placeholder="Example: CAN-17" required></label>
+                    <label>Party / Group<input id="newCandidateParty" name="party" type="text" placeholder="Example: People First" required></label>
+                    <label>Symbol<input id="newCandidateSymbol" name="symbol" type="text" placeholder="Example: Leaf" required></label>
+                    <label>Agenda<textarea id="newCandidateAgenda" name="agenda" placeholder="Add candidate information" required></textarea></label>
+                    <button class="secondary" type="submit">Save Candidate</button>
+                </form>
+                <div id="candidateAdminMessage" class="info">Add members participating in the election here.</div>
+            </article>
+
+            <article class="panel">
+                <div class="section-head"><h2>System Notes</h2><span class="status">Security</span></div>
+                <div class="detail-grid">
+                    <div class="card"><strong>Java Service</strong><p class="muted">Data is managed by the Java app and served together with the website.</p></div>
+                    <div class="card"><strong>Live Result</strong><p class="muted">Vote totals and percentages update immediately after each valid vote.</p></div>
+                    <div class="card"><strong>Duplicate Block</strong><p class="muted">A voter ID can only vote once in this demo.</p></div>
+                    <div class="card"><strong>Accessibility</strong><p class="muted">Assisted workflows support paralyzed and immobile voters.</p></div>
+                </div>
+                <div class="warning">For a real election, this must be connected to certified fingerprint hardware, strong authentication, encrypted storage, officer approval logs, and legal election controls.</div>
+            </article>
+        </section>
+
+        <section class="grid-2" id="votePanel">
+            <article class="panel">
+                <div class="section-head"><h2>Cast Vote</h2><span id="verifyBadge" class="status pending">Verification Required</span></div>
+                <div class="fingerprint" aria-hidden="true"></div>
+                <form class="form-grid" id="voteForm">
+                    <label>Voter ID<input id="voteVoterId" name="voterId" type="text" placeholder="Enter voter ID" required></label>
+                    <label>Fingerprint Code<input id="voteFingerprint" name="fingerprint" type="password" placeholder="Enter fingerprint code" required></label>
+                    <label>Voting Mode
+                        <select id="voteMode" name="mode">
+                            <option value="Standard">Standard voting</option>
+                            <option value="Paralyzed Assisted">Paralyzed assisted voting</option>
+                            <option value="Caretaker Verified">Caretaker verified support</option>
+                            <option value="Hospital Remote">Hospital remote voting</option>
+                        </select>
+                    </label>
+                    <div id="assistFields" class="form-grid" style="display:none;">
+                        <label>Authorized Helper Name<input id="helperName" name="helperName" type="text" placeholder="Enter helper name"></label>
+                        <label>Helper Relationship<input id="helperRelation" name="helperRelation" type="text" placeholder="Example: Brother / Nurse / Caretaker"></label>
+                        <label>Additional Support Info<textarea id="supportInfo" name="supportInfo" placeholder="Add medical mobility or support information"></textarea></label>
+                    </div>
+                    <button class="primary" type="button" id="verifyButton">Verify Fingerprint</button>
+                </form>
+                <div class="candidate-list" id="candidateOptions"></div>
+                <button class="secondary" type="button" id="submitVoteButton">Submit Vote</button>
+                <div id="voteMessage" class="info">Enter voter ID and fingerprint code to verify identity before selecting a candidate.</div>
+            </article>
+
+            <article class="panel">
+                <div class="section-head"><h2>Live Result Board</h2><span class="status">Auto Updated</span></div>
+                <p class="muted">Every recorded vote updates the count and percentage for each candidate.</p>
+                <div class="result-list" id="resultBoard"></div>
+                <div class="detail-grid">
+                    <div class="card"><strong>Total Votes</strong><p id="totalVotesText" class="muted">0 votes recorded</p></div>
+                    <div class="card"><strong>Leading Candidate</strong><p id="leaderText" class="muted">No votes yet</p></div>
+                </div>
+                <div class="table-wrap" style="margin-top:14px;">
+                    <table>
+                        <thead><tr><th>Candidate</th><th>Party</th><th>Votes</th><th>Percentage</th></tr></thead>
+                        <tbody id="resultTableBody"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="grid-2">
+            <article class="panel">
+                <div class="section-head"><h2>Registered Voters</h2><span class="status">Data Store</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Voter ID</th><th>Identity</th><th>Booth</th><th>Fingerprint</th><th>Support</th><th>Voted</th></tr></thead>
+                        <tbody id="voterTableBody"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="section-head"><h2>Election Candidates</h2><span class="status pending">Member List</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Candidate ID</th><th>Party</th><th>Symbol</th><th>Agenda</th></tr></thead>
+                        <tbody id="candidateTableBody"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="grid-2">
+            <article class="panel">
+                <div class="section-head"><h2>Accessibility for Paralyzed Voters</h2><span class="status">Inclusive Voting</span></div>
+                <div class="support-grid">
+                    <div class="support-card"><h3>Identity Validation</h3><p class="muted">Use voter ID, fingerprint enrollment, and officer-approved helper information.</p></div>
+                    <div class="support-card"><h3>Assisted Booth Access</h3><p class="muted">Support wheelchair access, guided touchscreen flow, and voice prompts.</p></div>
+                    <div class="support-card"><h3>Remote Medical Voting</h3><p class="muted">Support hospital and home-care voting with verified remote supervision.</p></div>
+                </div>
+                <div class="info">Recommended additional fields: mobility status, helper name, helper relationship, approval officer, support location, and verification timestamp.</div>
+            </article>
+
+            <article class="panel">
+                <div class="section-head"><h2>Audit Log</h2><span class="status pending">Activity</span></div>
+                <div class="audit-list" id="auditLog"></div>
+            </article>
+        </section>
+
+        <section class="grid-2">
+            <article class="panel">
+                <div class="section-head"><h2>Recent Vote Records</h2><span class="status">Protected Log</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Time</th><th>Voter ID</th><th>Candidate</th><th>Mode</th><th>Verification</th><th>Additional Info</th></tr></thead>
+                        <tbody id="voteLogBody"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <p class="footer">This project uses CSS for the interface and one Java service for hosting and data APIs.</p>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

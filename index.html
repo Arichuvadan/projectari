@@ -1,298 +1,568 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive English Speaking Practice</title>
-    <style>
-        :root {
-            --bg-1: #0f172a;
-            --bg-2: #1d4ed8;
-            --bg-3: #f97316;
-            --card: rgba(255, 255, 255, 0.14);
-            --card-border: rgba(255, 255, 255, 0.22);
-            --text-main: #ffffff;
-            --text-soft: #e0f2fe;
-            --accent-1: #22c55e;
-            --accent-2: #facc15;
-            --accent-3: #fb7185;
-            --accent-4: #38bdf8;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-            color: var(--text-main);
-            background:
-                radial-gradient(circle at top left, rgba(56, 189, 248, 0.45), transparent 28%),
-                radial-gradient(circle at top right, rgba(250, 204, 21, 0.35), transparent 25%),
-                linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
-            padding: 24px;
-        }
-
-        .page {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 32px 20px;
-            border-radius: 28px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
-            backdrop-filter: blur(12px);
-        }
-
-        .hero h1 {
-            margin: 0;
-            font-size: clamp(2.2rem, 5vw, 4rem);
-            letter-spacing: 1px;
-        }
-
-        .hero p {
-            max-width: 700px;
-            margin: 14px auto 0;
-            font-size: 1.1rem;
-            color: var(--text-soft);
-            line-height: 1.7;
-        }
-
-        .actions {
-            margin-top: 24px;
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        button {
-            border: none;
-            cursor: pointer;
-            padding: 14px 22px;
-            border-radius: 999px;
-            font-size: 1rem;
-            font-weight: 700;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-        }
-
-        button:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .primary-btn {
-            background: linear-gradient(90deg, var(--accent-2), #f97316);
-            color: #1f2937;
-        }
-
-        .secondary-btn {
-            background: linear-gradient(90deg, var(--accent-4), #8b5cf6);
-            color: white;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-top: 28px;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 22px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.18);
-        }
-
-        .card h2,
-        .card h3 {
-            margin-top: 0;
-        }
-
-        .line-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .line {
-            padding: 14px 16px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.12);
-            border-left: 6px solid var(--accent-4);
-        }
-
-        .line:nth-child(2n) {
-            border-left-color: var(--accent-2);
-        }
-
-        .line:nth-child(3n) {
-            border-left-color: var(--accent-1);
-        }
-
-        .practice-box {
-            margin-top: 16px;
-            padding: 18px;
-            border-radius: 18px;
-            background: rgba(15, 23, 42, 0.35);
-        }
-
-        .prompt {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .tip {
-            padding: 14px 16px;
-            margin-bottom: 12px;
-            border-radius: 16px;
-            background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.16));
-        }
-
-        .tip:last-child {
-            margin-bottom: 0;
-        }
-
-        .footer-note {
-            text-align: center;
-            margin-top: 24px;
-            color: #f8fafc;
-            opacity: 0.9;
-        }
-
-        .highlight {
-            color: #fde68a;
-            font-weight: 700;
-        }
-
-        @media (max-width: 640px) {
-            body {
-                padding: 16px;
-            }
-
-            .hero,
-            .card {
-                border-radius: 20px;
-            }
-
-            button {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Election Fingerprint System</title>
+<style>
+:root{
+--bg:#081421;--panel:#102235;--panel-soft:rgba(255,255,255,.05);--line:rgba(157,205,255,.15);
+--text:#f5fbff;--muted:#b8d0e6;--accent:#56e3b1;--accent-2:#ffd166;--info:#7cc9ff;--danger:#ff8b87;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,rgba(86,227,177,.15),transparent 28%),radial-gradient(circle at top right,rgba(255,209,102,.12),transparent 24%),linear-gradient(160deg,#07111b,#0c1d2d 50%,#10283b);color:var(--text);min-height:100vh;padding:20px}
+.container{max-width:1320px;margin:0 auto}
+.hero,.panel{background:rgba(16,34,53,.9);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.hero{padding:30px;background:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.03))}
+.hero-grid,.grid-4,.grid-3,.grid-2,.metric-grid,.detail-grid,.support-grid{display:grid;gap:18px}
+.hero-grid{grid-template-columns:1.5fr .9fr;align-items:start}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.grid-2{grid-template-columns:1.05fr .95fr;margin-top:18px}
+.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.support-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{padding:22px}
+.badge,.status{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font-size:.9rem}
+.badge{background:rgba(124,201,255,.12);color:var(--info);text-transform:uppercase;letter-spacing:.06em}
+.status{background:rgba(86,227,177,.12);color:#b8ffe5}.status.pending{background:rgba(255,209,102,.16);color:#ffe6a0}
+h1,h2,h3,h4,p{margin-top:0}h1{font-size:clamp(2.3rem,5vw,4.6rem);line-height:1.02;margin:16px 0 14px}
+p,.muted,small,label{color:var(--muted);line-height:1.6}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+button,input,select,textarea{font:inherit}
+button{border:none;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(90deg,var(--accent),#8df0c6);color:#052219}
+.secondary{background:linear-gradient(90deg,#f4ca61,var(--accent-2));color:#2f2400}
+.ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid rgba(255,255,255,.08)}
+.card,.metric,.list-item,.candidate-option,.support-card{background:var(--panel-soft);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:16px}
+.metric strong{display:block;font-size:1.7rem;color:var(--text);margin-top:6px}
+.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.list,.candidate-list,.audit-list,.result-list{display:grid;gap:12px}
+.form-grid{display:grid;gap:12px}
+label{display:grid;gap:6px;font-size:.96rem}
+input,select,textarea{width:100%;padding:12px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(5,14,22,.72);color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--info);box-shadow:0 0 0 3px rgba(124,201,255,.12)}
+textarea{min-height:90px;resize:vertical}
+.fingerprint{width:130px;aspect-ratio:1;border-radius:50%;margin:10px auto 18px;border:2px dashed rgba(124,201,255,.35);background:radial-gradient(circle,rgba(124,201,255,.24) 0 24%,transparent 24% 100%),repeating-radial-gradient(circle,rgba(124,201,255,.28) 0 2px,transparent 2px 8px)}
+.candidate-option{cursor:pointer;transition:.2s}.candidate-option.selected{border-color:var(--accent);background:rgba(86,227,177,.12)}
+.result-row{margin-bottom:14px}.result-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.bar{height:14px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#79e2b8,#7cc9ff)}
+.message,.info,.warning{padding:14px 16px;border-radius:16px;margin-top:14px}.message{background:rgba(86,227,177,.12);border:1px solid rgba(86,227,177,.18);color:#cdffef}.info{background:rgba(124,201,255,.1);border:1px solid rgba(124,201,255,.2)}.warning{background:rgba(255,139,135,.1);border:1px solid rgba(255,139,135,.22);color:#ffd1cd}
+.table-wrap{overflow:auto;border-radius:16px;border:1px solid rgba(255,255,255,.06)}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}th{background:rgba(255,255,255,.04);color:var(--text)}
+.footer{text-align:center;color:var(--muted);margin:18px 0 6px}
+@media (max-width:1100px){.hero-grid,.grid-4,.grid-3,.grid-2,.metric-grid,.detail-grid,.support-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.hero-grid,.grid-4,.grid-3,.grid-2,.metric-grid,.detail-grid,.support-grid{grid-template-columns:1fr}body{padding:14px}button{width:100%}.actions{display:grid}}
+</style>
 </head>
 <body>
-    <div class="page">
-        <section class="hero">
-            <h1>Speak English With Confidence</h1>
-            <p>
-                Practice simple daily English, read colorful speaking cards, and click the buttons below
-                to see random speaking lines and conversation ideas.
-            </p>
-            <div class="actions">
-                <button class="primary-btn" onclick="showSentence()">Show Practice Sentence</button>
-                <button class="secondary-btn" onclick="showQuestion()">Show Speaking Question</button>
-            </div>
-        </section>
+<div class="container">
+<section class="hero">
+<div class="hero-grid">
+<div>
+<span class="badge">Full HTML Demo</span>
+<h1>Election fingerprint voting system in one HTML file.</h1>
+<p>This single-page application stores voter records, election candidate data, assisted-voting information for paralyzed voters, and live result percentages directly in the browser using local storage. Fingerprint verification here is a safe website simulation for demo purposes.</p>
+<div class="actions">
+<button class="primary" onclick="scrollToSection('votePanel')">Open Voting Panel</button>
+<button class="secondary" onclick="scrollToSection('adminPanel')">Open Admin Panel</button>
+<button class="ghost" onclick="resetDemo()">Reset Demo Data</button>
+</div>
+</div>
+<div class="metric-grid">
+<div class="metric">Election Status<strong id="electionStatus">Polling Open</strong><span class="muted">One verified person can cast one vote.</span></div>
+<div class="metric">Registered Voters<strong id="metricVoters">0</strong><span class="muted">Stored in local browser data.</span></div>
+<div class="metric">Candidates<strong id="metricCandidates">0</strong><span class="muted">Participating election members.</span></div>
+<div class="metric">Votes Cast<strong id="metricVotes">0</strong><span class="muted">Live count with percentages.</span></div>
+</div>
+</div>
+</section>
 
-        <section class="grid">
-            <div class="card">
-                <h2>Daily English Sentences</h2>
-                <div class="line-list">
-                    <div class="line">Hello, how are you today?</div>
-                    <div class="line">My name is Rahul. Nice to meet you.</div>
-                    <div class="line">I am learning English every day.</div>
-                    <div class="line">Can you please speak slowly?</div>
-                    <div class="line">I would like to improve my speaking skills.</div>
-                    <div class="line">Thank you for your help and support.</div>
-                </div>
-            </div>
+<section class="grid-3" id="adminPanel">
+<article class="panel">
+<div class="section-head"><h2>Add Voter</h2><span class="status">Registry</span></div>
+<div class="form-grid">
+<label>Full Name<input id="newVoterName" type="text" placeholder="Enter voter full name"></label>
+<label>Voter ID<input id="newVoterId" type="text" placeholder="Example: VTR-4001"></label>
+<label>Identity Number<input id="newVoterIdentity" type="text" placeholder="Example: National ID / Aadhaar"></label>
+<label>Booth Number<input id="newVoterBooth" type="text" placeholder="Example: 05"></label>
+<label>Fingerprint Code<input id="newVoterFinger" type="text" placeholder="Example: FP-9911"></label>
+<label>Support Type<select id="newVoterSupport"><option value="None">None</option><option value="Wheelchair">Wheelchair</option><option value="Paralyzed Assisted Mode">Paralyzed Assisted Mode</option><option value="Remote Medical Support">Remote Medical Support</option></select></label>
+<label>Additional Voter Info<textarea id="newVoterNotes" placeholder="Medical support, helper approval, or booth remarks"></textarea></label>
+<button class="primary" type="button" onclick="addVoter()">Save Voter</button>
+</div>
+<div id="voterAdminMessage" class="info">Add voter records here for the election.</div>
+</article>
 
-            <div class="card">
-                <h2>Interactive Practice</h2>
-                <div class="practice-box">
-                    <div class="prompt" id="sentenceBox">Click the button to see a speaking sentence.</div>
-                    <p>Read it loudly 3 times and focus on clear pronunciation.</p>
-                </div>
-                <div class="practice-box">
-                    <div class="prompt" id="questionBox">Click the question button to answer in your own words.</div>
-                    <p>Try to speak for at least <span class="highlight">20 seconds</span>.</p>
-                </div>
-            </div>
+<article class="panel">
+<div class="section-head"><h2>Add Candidate</h2><span class="status pending">Election Member</span></div>
+<div class="form-grid">
+<label>Candidate Name<input id="newCandidateName" type="text" placeholder="Enter candidate name"></label>
+<label>Candidate ID<input id="newCandidateId" type="text" placeholder="Example: CAN-17"></label>
+<label>Party / Group<input id="newCandidateParty" type="text" placeholder="Example: People First"></label>
+<label>Symbol<input id="newCandidateSymbol" type="text" placeholder="Example: Leaf"></label>
+<label>Agenda<textarea id="newCandidateAgenda" placeholder="Add candidate information"></textarea></label>
+<button class="secondary" type="button" onclick="addCandidate()">Save Candidate</button>
+</div>
+<div id="candidateAdminMessage" class="info">Add members participating in the election here.</div>
+</article>
 
-            <div class="card">
-                <h2>Simple Conversation</h2>
-                <div class="line-list">
-                    <div class="line"><strong>A:</strong> Good morning. How are you?</div>
-                    <div class="line"><strong>B:</strong> I am fine. How about you?</div>
-                    <div class="line"><strong>A:</strong> I am doing well. What are you doing today?</div>
-                    <div class="line"><strong>B:</strong> I am studying English and practicing speaking.</div>
-                    <div class="line"><strong>A:</strong> That is great. Keep going.</div>
-                    <div class="line"><strong>B:</strong> Thank you. I will do my best.</div>
-                </div>
-            </div>
-        </section>
+<article class="panel">
+<div class="section-head"><h2>System Notes</h2><span class="status">Security</span></div>
+<div class="detail-grid">
+<div class="card"><strong>Fingerprint Demo</strong><p class="muted">The HTML page uses a stored fingerprint code to simulate biometric matching.</p></div>
+<div class="card"><strong>Live Result</strong><p class="muted">Vote totals and percentages update immediately after each valid vote.</p></div>
+<div class="card"><strong>Duplicate Block</strong><p class="muted">A voter ID can only vote once in this demo.</p></div>
+<div class="card"><strong>Accessibility</strong><p class="muted">Assisted workflows support paralyzed and immobile voters.</p></div>
+</div>
+<div class="warning">For a real election, this must be connected to certified fingerprint hardware, a secure backend, encryption, officer approval logs, and legal election controls.</div>
+</article>
+</section>
 
-        <section class="grid">
-            <div class="card">
-                <h3>Speaking Tips</h3>
-                <div class="tip">Use short and clear sentences when you start speaking.</div>
-                <div class="tip">Listen to English videos and repeat the lines aloud.</div>
-                <div class="tip">Do not fear mistakes. Mistakes help you learn faster.</div>
-                <div class="tip">Practice every day for 10 to 15 minutes.</div>
-            </div>
+<section class="grid-2" id="votePanel">
+<article class="panel">
+<div class="section-head"><h2>Cast Vote</h2><span id="verifyBadge" class="status pending">Verification Required</span></div>
+<div class="fingerprint" aria-hidden="true"></div>
+<div class="form-grid">
+<label>Voter ID<input id="voteVoterId" type="text" placeholder="Enter voter ID"></label>
+<label>Fingerprint Code<input id="voteFingerprint" type="password" placeholder="Enter fingerprint code"></label>
+<label>Voting Mode<select id="voteMode" onchange="toggleAssistFields()"><option value="Standard">Standard voting</option><option value="Paralyzed Assisted">Paralyzed assisted voting</option><option value="Caretaker Verified">Caretaker verified support</option><option value="Hospital Remote">Hospital remote voting</option></select></label>
+<div id="assistFields" class="form-grid" style="display:none;">
+<label>Authorized Helper Name<input id="helperName" type="text" placeholder="Enter helper name"></label>
+<label>Helper Relationship<input id="helperRelation" type="text" placeholder="Example: Brother / Nurse / Caretaker"></label>
+<label>Additional Support Info<textarea id="supportInfo" placeholder="Add medical mobility or support information"></textarea></label>
+</div>
+<button class="primary" type="button" onclick="verifyVoter()">Verify Fingerprint</button>
+</div>
+<div class="candidate-list" id="candidateOptions"></div>
+<button class="secondary" type="button" onclick="castVote()">Submit Vote</button>
+<div id="voteMessage" class="info">Enter voter ID and fingerprint code to verify identity before selecting a candidate.</div>
+</article>
 
-            <div class="card">
-                <h3>Mini Self Introduction</h3>
-                <div class="line-list">
-                    <div class="line">Hello everyone, my name is Priya.</div>
-                    <div class="line">I am from Chennai, India.</div>
-                    <div class="line">I enjoy reading, music, and learning new skills.</div>
-                    <div class="line">I am improving my English to speak with confidence.</div>
-                </div>
-            </div>
-        </section>
+<article class="panel">
+<div class="section-head"><h2>Live Result Board</h2><span class="status">Auto Updated</span></div>
+<p class="muted">Every recorded vote updates the count and percentage for each candidate.</p>
+<div class="result-list" id="resultBoard"></div>
+<div class="detail-grid">
+<div class="card"><strong>Total Votes</strong><p id="totalVotesText" class="muted">0 votes recorded</p></div>
+<div class="card"><strong>Leading Candidate</strong><p id="leaderText" class="muted">No votes yet</p></div>
+</div>
+<div class="table-wrap" style="margin-top:14px;">
+<table>
+<thead><tr><th>Candidate</th><th>Party</th><th>Votes</th><th>Percentage</th></tr></thead>
+<tbody id="resultTableBody"></tbody>
+</table>
+</div>
+</article>
+</section>
 
-        <p class="footer-note">Practice with energy, smile while speaking, and make English a part of your day.</p>
-    </div>
+<section class="grid-2">
+<article class="panel">
+<div class="section-head"><h2>Registered Voters</h2><span class="status">Data Store</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Name</th><th>Voter ID</th><th>Identity</th><th>Booth</th><th>Fingerprint</th><th>Support</th><th>Voted</th></tr></thead>
+<tbody id="voterTableBody"></tbody>
+</table>
+</div>
+</article>
 
-    <script>
-        const sentences = [
-            "I speak English with confidence every day.",
-            "Today I will learn and use five new English words.",
-            "I enjoy talking with people in simple English.",
-            "I can improve by practicing a little every day.",
-            "My goal is to speak clearly and naturally."
-        ];
+<article class="panel">
+<div class="section-head"><h2>Election Candidates</h2><span class="status pending">Member List</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Name</th><th>Candidate ID</th><th>Party</th><th>Symbol</th><th>Agenda</th></tr></thead>
+<tbody id="candidateTableBody"></tbody>
+</table>
+</div>
+</article>
+</section>
 
-        const questions = [
-            "What do you usually do in the morning?",
-            "Why do you want to improve your English speaking?",
-            "Who is the person you talk to most often?",
-            "What is your favorite hobby and why?",
-            "Describe your hometown in simple English."
-        ];
+<section class="grid-2">
+<article class="panel">
+<div class="section-head"><h2>Accessibility for Paralyzed Voters</h2><span class="status">Inclusive Voting</span></div>
+<div class="support-grid">
+<div class="support-card"><h3>Identity Validation</h3><p class="muted">Use voter ID, fingerprint enrollment, and officer-approved helper information.</p></div>
+<div class="support-card"><h3>Assisted Booth Access</h3><p class="muted">Support wheelchair access, guided touchscreen flow, and voice prompts.</p></div>
+<div class="support-card"><h3>Remote Medical Voting</h3><p class="muted">Support hospital and home-care voting with verified remote supervision.</p></div>
+</div>
+<div class="info">Recommended additional fields: mobility status, helper name, helper relationship, approval officer, support location, and verification timestamp.</div>
+</article>
 
-        function randomItem(items) {
-            return items[Math.floor(Math.random() * items.length)];
-        }
+<article class="panel">
+<div class="section-head"><h2>Audit Log</h2><span class="status pending">Activity</span></div>
+<div class="audit-list" id="auditLog"></div>
+</article>
+</section>
 
-        function showSentence() {
-            document.getElementById("sentenceBox").textContent = randomItem(sentences);
-        }
+<section class="grid-2">
+<article class="panel">
+<div class="section-head"><h2>Recent Vote Records</h2><span class="status">Protected Log</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Time</th><th>Voter ID</th><th>Candidate</th><th>Mode</th><th>Verification</th><th>Additional Info</th></tr></thead>
+<tbody id="voteLogBody"></tbody>
+</table>
+</div>
+</article>
+</section>
 
-        function showQuestion() {
-            document.getElementById("questionBox").textContent = randomItem(questions);
-        }
-    </script>
+<p class="footer">This is a complete front-end HTML demo. It saves data in your browser using local storage.</p>
+</div>
+
+<script>
+const STORAGE_KEY = "electionFingerprintSystemV1";
+let state = loadState();
+let verifiedVoterId = "";
+let selectedCandidateId = "";
+
+function defaultState(){
+return {
+ voters:[
+  {name:"Aarav Kumar",voterId:"VTR-1028",identityNumber:"ID-700128",booth:"07",fingerprint:"FP-1028",support:"None",notes:"Standard booth access.",hasVoted:false},
+  {name:"Meera Devi",voterId:"VTR-1854",identityNumber:"ID-700854",booth:"11",fingerprint:"FP-1854",support:"Paralyzed Assisted Mode",notes:"Helper approval required at booth.",hasVoted:false},
+  {name:"Sanjay Patel",voterId:"VTR-2110",identityNumber:"ID-701210",booth:"03",fingerprint:"FP-2110",support:"Remote Medical Support",notes:"Remote supervision enabled.",hasVoted:false}
+ ],
+ candidates:[
+  {name:"Anika Rao",candidateId:"CAN-11",party:"People First",symbol:"Leaf",agenda:"Healthcare and roads",votes:0},
+  {name:"David Thomas",candidateId:"CAN-12",party:"Future Voice",symbol:"Torch",agenda:"Jobs and digital services",votes:0},
+  {name:"Farah Ali",candidateId:"CAN-13",party:"Citizen Union",symbol:"River",agenda:"Education and safety",votes:0}
+ ],
+ voteRecords:[],
+ audit:[
+  "System ready for election setup.",
+  "Default voter and candidate records loaded."
+ ]
+};
+}
+
+function loadState(){
+ const raw = localStorage.getItem(STORAGE_KEY);
+ if(!raw){
+  const fresh = defaultState();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+  return fresh;
+ }
+ try{
+  const parsed = JSON.parse(raw);
+  return {
+   ...defaultState(),
+   ...parsed,
+   voteRecords: parsed.voteRecords || [],
+   voters: (parsed.voters || []).map(voter => ({
+    ...voter,
+    identityNumber: voter.identityNumber || "Not provided",
+    notes: voter.notes || ""
+   }))
+  };
+ }catch{return defaultState()}
+}
+
+function saveState(){
+ localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function scrollToSection(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function addAudit(message){
+ const now = new Date();
+ state.audit.unshift(`${now.toLocaleString()}: ${message}`);
+ state.audit = state.audit.slice(0, 12);
+ saveState();
+ renderAudit();
+}
+
+function setMessage(id,type,text){
+ const el = document.getElementById(id);
+ el.className = type;
+ el.textContent = text;
+}
+
+function escapeHtml(value){
+ return String(value ?? "")
+  .replaceAll("&","&amp;")
+  .replaceAll("<","&lt;")
+  .replaceAll(">","&gt;")
+  .replaceAll('"',"&quot;")
+  .replaceAll("'","&#39;");
+}
+
+function addVoter(){
+ const name = document.getElementById("newVoterName").value.trim();
+ const voterId = document.getElementById("newVoterId").value.trim().toUpperCase();
+ const identityNumber = document.getElementById("newVoterIdentity").value.trim().toUpperCase();
+ const booth = document.getElementById("newVoterBooth").value.trim();
+ const fingerprint = document.getElementById("newVoterFinger").value.trim().toUpperCase();
+ const support = document.getElementById("newVoterSupport").value;
+ const notes = document.getElementById("newVoterNotes").value.trim();
+ if(!name || !voterId || !identityNumber || !booth || !fingerprint){
+  setMessage("voterAdminMessage","warning","Please fill all voter fields before saving.");
+  return;
+ }
+ if(state.voters.some(v => v.voterId === voterId)){
+  setMessage("voterAdminMessage","warning","This voter ID already exists.");
+  return;
+ }
+ state.voters.push({name,voterId,identityNumber,booth,fingerprint,support,notes,hasVoted:false});
+ saveState();
+ renderAll();
+ addAudit(`Voter ${name} (${voterId}) was added to the registry.`);
+ setMessage("voterAdminMessage","message","Voter saved successfully.");
+ ["newVoterName","newVoterId","newVoterIdentity","newVoterBooth","newVoterFinger","newVoterNotes"].forEach(id => document.getElementById(id).value = "");
+ document.getElementById("newVoterSupport").value = "None";
+}
+
+function addCandidate(){
+ const name = document.getElementById("newCandidateName").value.trim();
+ const candidateId = document.getElementById("newCandidateId").value.trim().toUpperCase();
+ const party = document.getElementById("newCandidateParty").value.trim();
+ const symbol = document.getElementById("newCandidateSymbol").value.trim();
+ const agenda = document.getElementById("newCandidateAgenda").value.trim();
+ if(!name || !candidateId || !party || !symbol || !agenda){
+  setMessage("candidateAdminMessage","warning","Please fill all candidate fields before saving.");
+  return;
+ }
+ if(state.candidates.some(c => c.candidateId === candidateId)){
+  setMessage("candidateAdminMessage","warning","This candidate ID already exists.");
+  return;
+ }
+ state.candidates.push({name,candidateId,party,symbol,agenda,votes:0});
+ saveState();
+ renderAll();
+ addAudit(`Candidate ${name} (${candidateId}) was added to the election.`);
+ setMessage("candidateAdminMessage","message","Candidate saved successfully.");
+ ["newCandidateName","newCandidateId","newCandidateParty","newCandidateSymbol","newCandidateAgenda"].forEach(id => document.getElementById(id).value = "");
+}
+
+function toggleAssistFields(){
+ const mode = document.getElementById("voteMode").value;
+ document.getElementById("assistFields").style.display = mode === "Standard" ? "none" : "grid";
+}
+
+function verifyVoter(){
+ const voterId = document.getElementById("voteVoterId").value.trim().toUpperCase();
+ const fingerprint = document.getElementById("voteFingerprint").value.trim().toUpperCase();
+ const mode = document.getElementById("voteMode").value;
+ const helperName = document.getElementById("helperName").value.trim();
+ const helperRelation = document.getElementById("helperRelation").value.trim();
+ const voter = state.voters.find(v => v.voterId === voterId);
+ if(!voterId || !fingerprint){
+  setMessage("voteMessage","warning","Please enter voter ID and fingerprint code.");
+  return;
+ }
+ if(!voter){
+  setMessage("voteMessage","warning","Voter record not found.");
+  return;
+ }
+ if(voter.hasVoted){
+  verifiedVoterId = "";
+  document.getElementById("verifyBadge").textContent = "Already Voted";
+  document.getElementById("verifyBadge").className = "status pending";
+  setMessage("voteMessage","warning","This voter already cast a vote. Duplicate voting is blocked.");
+  return;
+ }
+ if(voter.fingerprint !== fingerprint){
+  verifiedVoterId = "";
+  document.getElementById("verifyBadge").textContent = "Verification Failed";
+  document.getElementById("verifyBadge").className = "status pending";
+  setMessage("voteMessage","warning","Fingerprint code does not match this voter record.");
+  addAudit(`Failed fingerprint check for voter ID ${voterId}.`);
+  return;
+ }
+ if(mode !== "Standard" && (!helperName || !helperRelation)){
+  setMessage("voteMessage","warning","Please enter helper name and relationship for assisted voting modes.");
+  return;
+ }
+ verifiedVoterId = voterId;
+ document.getElementById("verifyBadge").textContent = "Fingerprint Verified";
+ document.getElementById("verifyBadge").className = "status";
+ const supportText = mode === "Standard" ? "Standard booth access enabled." : `${mode} verified with helper ${helperName} (${helperRelation}).`;
+ setMessage("voteMessage","message",`Identity verified for ${voter.name}. ${supportText}`);
+ addAudit(`Voter ${voter.name} (${voterId}) passed fingerprint verification.`);
+}
+
+function selectCandidate(candidateId){
+ selectedCandidateId = candidateId;
+ renderCandidateOptions();
+}
+
+function castVote(){
+ if(!verifiedVoterId){
+  setMessage("voteMessage","warning","Verify the voter fingerprint first.");
+  return;
+ }
+ if(!selectedCandidateId){
+  setMessage("voteMessage","warning","Please select one candidate before submitting the vote.");
+  return;
+ }
+ const voter = state.voters.find(v => v.voterId === verifiedVoterId);
+ const candidate = state.candidates.find(c => c.candidateId === selectedCandidateId);
+ if(!voter || !candidate){
+  setMessage("voteMessage","warning","Voter or candidate data is missing.");
+  return;
+ }
+ if(voter.hasVoted){
+  setMessage("voteMessage","warning","This voter already voted.");
+  return;
+ }
+ const mode = document.getElementById("voteMode").value;
+ const helperName = document.getElementById("helperName").value.trim();
+ const helperRelation = document.getElementById("helperRelation").value.trim();
+ const supportInfo = document.getElementById("supportInfo").value.trim();
+ voter.hasVoted = true;
+ candidate.votes += 1;
+ state.voteRecords.unshift({
+  timestamp: new Date().toLocaleString(),
+  voterId: voter.voterId,
+  candidateName: candidate.name,
+  mode,
+  verification: "Fingerprint Verified",
+  additionalInfo: mode === "Standard" ? (supportInfo || voter.notes || "Standard voting flow.") : `${helperName} (${helperRelation})${supportInfo ? " - " + supportInfo : ""}`
+ });
+ state.voteRecords = state.voteRecords.slice(0, 20);
+ saveState();
+ addAudit(`Vote recorded for ${voter.name} in favor of ${candidate.name}.`);
+ setMessage("voteMessage","message",`Vote recorded successfully. ${candidate.name} now has updated count and percentage.`);
+ verifiedVoterId = "";
+ selectedCandidateId = "";
+ document.getElementById("verifyBadge").textContent = "Verification Required";
+ document.getElementById("verifyBadge").className = "status pending";
+ ["voteVoterId","voteFingerprint","helperName","helperRelation","supportInfo"].forEach(id => { const el = document.getElementById(id); if(el){el.value="";} });
+ document.getElementById("voteMode").value = "Standard";
+ toggleAssistFields();
+ renderAll();
+}
+
+function totalVotes(){
+ return state.candidates.reduce((sum,c) => sum + Number(c.votes || 0), 0);
+}
+
+function renderMetrics(){
+ document.getElementById("metricVoters").textContent = state.voters.length;
+ document.getElementById("metricCandidates").textContent = state.candidates.length;
+ document.getElementById("metricVotes").textContent = totalVotes();
+}
+
+function renderVoters(){
+ const body = document.getElementById("voterTableBody");
+ body.innerHTML = "";
+ state.voters.forEach(voter => {
+  const row = document.createElement("tr");
+  row.innerHTML = `<td>${escapeHtml(voter.name)}</td><td>${escapeHtml(voter.voterId)}</td><td>${escapeHtml(voter.identityNumber)}</td><td>${escapeHtml(voter.booth)}</td><td>${escapeHtml(voter.fingerprint)}</td><td>${escapeHtml(voter.support)}</td><td>${voter.hasVoted ? "Yes" : "No"}</td>`;
+  body.appendChild(row);
+ });
+}
+
+function renderCandidatesTable(){
+ const body = document.getElementById("candidateTableBody");
+ body.innerHTML = "";
+ state.candidates.forEach(candidate => {
+  const row = document.createElement("tr");
+  row.innerHTML = `<td>${escapeHtml(candidate.name)}</td><td>${escapeHtml(candidate.candidateId)}</td><td>${escapeHtml(candidate.party)}</td><td>${escapeHtml(candidate.symbol)}</td><td>${escapeHtml(candidate.agenda)}</td>`;
+  body.appendChild(row);
+ });
+}
+
+function renderCandidateOptions(){
+ const box = document.getElementById("candidateOptions");
+ box.innerHTML = "";
+ state.candidates.forEach(candidate => {
+  const item = document.createElement("div");
+  item.className = `candidate-option${selectedCandidateId === candidate.candidateId ? " selected" : ""}`;
+  item.tabIndex = 0;
+  item.innerHTML = `<h4>${escapeHtml(candidate.name)}</h4><small>${escapeHtml(candidate.party)} | Symbol: ${escapeHtml(candidate.symbol)}</small><small>${escapeHtml(candidate.agenda)}</small>`;
+  item.onclick = () => selectCandidate(candidate.candidateId);
+  item.onkeydown = (event) => {
+   if(event.key === "Enter" || event.key === " "){
+    event.preventDefault();
+    selectCandidate(candidate.candidateId);
+   }
+  };
+  box.appendChild(item);
+ });
+}
+
+function renderResults(){
+ const total = totalVotes();
+ const resultBoard = document.getElementById("resultBoard");
+ const tableBody = document.getElementById("resultTableBody");
+ resultBoard.innerHTML = "";
+ tableBody.innerHTML = "";
+ let leaderName = "No votes yet";
+ let leaderVotes = -1;
+ let leaderPct = "0.0%";
+ state.candidates.forEach(candidate => {
+  const pctNumber = total ? (candidate.votes / total) * 100 : 0;
+  const pctText = total ? pctNumber.toFixed(1) + "%" : "0.0%";
+  if(candidate.votes > leaderVotes){
+   leaderVotes = candidate.votes;
+   leaderName = candidate.name;
+   leaderPct = pctText;
+  }
+  const row = document.createElement("div");
+  row.className = "result-row";
+  row.innerHTML = `<div class="result-head"><strong>${escapeHtml(candidate.name)}</strong><span>${candidate.votes} votes | ${pctText}</span></div><div class="bar"><span style="width:${pctNumber}%"></span></div>`;
+  resultBoard.appendChild(row);
+  const tableRow = document.createElement("tr");
+  tableRow.innerHTML = `<td>${escapeHtml(candidate.name)}</td><td>${escapeHtml(candidate.party)}</td><td>${candidate.votes}</td><td>${pctText}</td>`;
+  tableBody.appendChild(tableRow);
+ });
+ document.getElementById("totalVotesText").textContent = `${total} votes recorded`;
+ document.getElementById("leaderText").textContent = leaderName === "No votes yet" ? leaderName : `${leaderName} with ${leaderPct}`;
+}
+
+function renderAudit(){
+ const box = document.getElementById("auditLog");
+ box.innerHTML = "";
+ state.audit.forEach(entry => {
+  const item = document.createElement("div");
+  item.className = "list-item";
+  item.textContent = entry;
+  box.appendChild(item);
+ });
+}
+
+function renderVoteRecords(){
+ const body = document.getElementById("voteLogBody");
+ body.innerHTML = "";
+ if(!state.voteRecords.length){
+  const row = document.createElement("tr");
+  row.innerHTML = '<td colspan="6">No vote records yet.</td>';
+  body.appendChild(row);
+  return;
+ }
+ state.voteRecords.forEach(record => {
+  const row = document.createElement("tr");
+  row.innerHTML = `<td>${escapeHtml(record.timestamp)}</td><td>${escapeHtml(record.voterId)}</td><td>${escapeHtml(record.candidateName)}</td><td>${escapeHtml(record.mode)}</td><td>${escapeHtml(record.verification)}</td><td>${escapeHtml(record.additionalInfo)}</td>`;
+  body.appendChild(row);
+ });
+}
+
+function renderAll(){
+ renderMetrics();
+ renderVoters();
+ renderCandidatesTable();
+ renderCandidateOptions();
+ renderResults();
+ renderAudit();
+ renderVoteRecords();
+}
+
+function resetDemo(){
+ state = defaultState();
+ saveState();
+ verifiedVoterId = "";
+ selectedCandidateId = "";
+ document.getElementById("verifyBadge").textContent = "Verification Required";
+ document.getElementById("verifyBadge").className = "status pending";
+ setMessage("voteMessage","info","Demo data reset successfully.");
+ renderAll();
+}
+
+toggleAssistFields();
+renderAll();
+</script>
 </body>
 </html>
